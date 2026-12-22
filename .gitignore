@@ -1,0 +1,22 @@
+# Secrets — never commit these
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# YouTube transcripts: third-party text, kept local only (this repo is public)
+docs/transcripts/
+
+# local account notes, never commit
+accounts.local.txt
+*.local.txt
