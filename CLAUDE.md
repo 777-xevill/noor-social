@@ -21,3 +21,12 @@ Never put Xegency/Xedine tokens here, nor Noor tokens there.
 
 ## Run
 `E:\social-manager\social-media\.venv\Scripts\python.exe -m bot <validate|plan|health|auth ...>` from this folder.
+
+## Status (2026-12-23)
+- Repo `777-xevill/noor-social` (public, Pages on). **Publish workflow DISABLED** and `content/posts/` NOT committed yet:
+  a platform that isn't connected when a post goes out is skipped for that post for good.
+- Facebook: connected (Noor Page token, never expires, CREATE_CONTENT). Local `.env` only; push with `python -m bot secrets`.
+- Instagram: Noor's IG is not linked to the Page/portfolio yet. Alex must link it, then re-run `auth meta`.
+- YouTube / TikTok / X: Buffer must log in AS Noor's accounts (Studio Manager, X delegate and TikTok Business Center
+  access don't allow third-party apps). Alex creates a free Buffer account, connects the 3 channels, sends the API key.
+- To go live: `python -m bot auth buffer` -> `python -m bot secrets` -> commit `content/posts/` -> `gh workflow enable publish.yml`.
