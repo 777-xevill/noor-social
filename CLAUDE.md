@@ -22,11 +22,12 @@ Never put Xegency/Xedine tokens here, nor Noor tokens there.
 ## Run
 `E:\social-manager\social-media\.venv\Scripts\python.exe -m bot <validate|plan|health|auth ...>` from this folder.
 
-## Status (2026-12-23)
-- Repo `777-xevill/noor-social` (public, Pages on). **Publish workflow DISABLED** and `content/posts/` NOT committed yet:
-  a platform that isn't connected when a post goes out is skipped for that post for good.
-- Facebook: connected (Noor Page token, never expires, CREATE_CONTENT). Local `.env` only; push with `python -m bot secrets`.
-- Instagram: Noor's IG is not linked to the Page/portfolio yet. Alex must link it, then re-run `auth meta`.
-- YouTube / TikTok / X: Buffer must log in AS Noor's accounts (Studio Manager, X delegate and TikTok Business Center
-  access don't allow third-party apps). Alex creates a free Buffer account, connects the 3 channels, sends the API key.
-- To go live: `python -m bot auth buffer` -> `python -m bot secrets` -> commit `content/posts/` -> `gh workflow enable publish.yml`.
+## Status (2026-12-23, 23:00 Dhaka)
+- **Publish workflow ON, Facebook only** (`default_platforms: [facebook]`). Secrets set: TOKEN_STORE_KEY, FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN.
+- Films 01-06 were scheduled natively on FB by `schedule_facebook.py` (IDs in `state/facebook_scheduled.json`; 01-02 live,
+  03-06 go out 24-25 Dec). Their post files sit in `E:\social-manager\noor-hold\`, out of the bot's queue, so FB doesn't get them twice.
+- The bot posts 07-14 on FB at fixed `publish_at` times, 26-29 Dec, 12:00 and 20:00.
+- No third-party app (owner's rule): Buffer is NOT used. YouTube / TikTok wait for Alex's one-time owner login + the platform
+  audits; X API is paid; LinkedIn page posting needs Community Management API approval.
+- Instagram: Alex links Noor's IG to the Page -> `auth meta` -> set INSTAGRAM_USER_ID secret -> add `instagram` to
+  default_platforms. Never list a platform before it is connected: it gets skipped for good on every post.

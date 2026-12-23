@@ -16,7 +16,9 @@ schedule:
       times: ["12:00", "20:00"]   # 2 films a day (owner's choice 2026-12-23)
 
 # Noor's accounts (LinkedIn page needs LinkedIn's Community Management API: not yet).
-default_platforms: [facebook, instagram, youtube, tiktok, x]
+# Only Facebook is connected so far. Add each platform here once it is connected:
+# a platform that is listed but not connected gets skipped for good on every post.
+default_platforms: [facebook]
 
 # Re-posting old videos when the queue is empty is OFF: the founder has not asked for it.
 evergreen:
