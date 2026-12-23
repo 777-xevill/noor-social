@@ -16,7 +16,7 @@ schedule:
       times: ["12:00", "20:00"]   # 2 films a day (owner's choice 2026-12-23)
 
 # Noor's accounts (LinkedIn page needs LinkedIn's Community Management API: not yet).
-# Facebook + Instagram connected (2026-12-24). Add each platform here once it is connected:
+# Facebook + Instagram connected (2026-12-24). YouTube connected too (private test OK); add it here once Alex OKs public. Add each platform here once it is connected:
 # a platform that is listed but not connected gets skipped for good on every post.
 default_platforms: [facebook, instagram]
 
@@ -44,8 +44,8 @@ platforms:
     max_hashtags: 1
   youtube:
     enabled: true
-    via: buffer            # Google's free API can only upload PRIVATE videos until its audit passes
-    privacy: public
+    via: direct            # own Google app "Noor Autopilot" (rifat@tigotek.net), owner signed in 2026-12-24
+    privacy: private       # first uploads private (Alex's request); switch to public once he OKs it
     category_id: "27"      # Education
     max_hashtags: 5
   tiktok:
