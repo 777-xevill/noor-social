@@ -1,7 +1,7 @@
 ---
 title: "Water for a Thirsty Dog | Noor"
 publish_at: "2026-12-24 20:00"
-platforms: [instagram]   # FB got this one from Facebook's own scheduler
+platforms: [instagram, youtube]   # FB got this one from Facebook's own scheduler
 media: [noor-dog.mp4]
 hashtags: [Noor, IslamicStories, Hadith, Kindness, Islam, Muslim]
 ---

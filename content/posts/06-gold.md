@@ -1,7 +1,7 @@
 ---
 title: "The Jar of Gold | Noor"
 publish_at: "2026-12-25 20:00"
-platforms: [instagram]   # FB got this one from Facebook's own scheduler
+platforms: [instagram, youtube]   # FB got this one from Facebook's own scheduler
 media: [noor-gold.mp4]
 hashtags: [Noor, IslamicStories, Honesty, Hadith, Islam, Muslim]
 ---

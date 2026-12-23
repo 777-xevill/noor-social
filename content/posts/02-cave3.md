@@ -1,7 +1,7 @@
 ---
 title: "Three Men and the Rock | Noor"
 publish_at: "2026-12-24 16:00"
-platforms: [instagram]   # FB got this one from Facebook's own scheduler
+platforms: [instagram, youtube]   # FB got this one from Facebook's own scheduler
 media: [noor-cave3.mp4]
 hashtags: [Noor, IslamicStories, Dua, Hadith, Islam, Muslim]
 ---

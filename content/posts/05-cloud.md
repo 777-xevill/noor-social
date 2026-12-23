@@ -1,7 +1,7 @@
 ---
 title: "The Voice in the Cloud | Noor"
 publish_at: "2026-12-25 12:00"
-platforms: [instagram]   # FB got this one from Facebook's own scheduler
+platforms: [instagram, youtube]   # FB got this one from Facebook's own scheduler
 media: [noor-cloud.mp4]
 hashtags: [Noor, IslamicStories, Zakat, Charity, Islam, Muslim]
 ---

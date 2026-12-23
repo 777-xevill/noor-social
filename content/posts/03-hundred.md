@@ -1,7 +1,7 @@
 ---
 title: "The Man Who Kept Asking | Noor"
 publish_at: "2026-12-24 12:00"
-platforms: [instagram]   # FB got this one from Facebook's own scheduler
+platforms: [instagram, youtube]   # FB got this one from Facebook's own scheduler
 media: [noor-hundred.mp4]
 hashtags: [Noor, IslamicStories, Astaghfirullah, Hadith, Islam, Muslim]
 ---
