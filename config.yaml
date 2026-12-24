@@ -18,7 +18,7 @@ schedule:
 # Noor's accounts (LinkedIn page needs LinkedIn's Community Management API: not yet).
 # Facebook + Instagram connected (2026-12-24). YouTube added 2026-12-24 (Alex OK). Add each platform here once it is connected:
 # a platform that is listed but not connected gets skipped for good on every post.
-default_platforms: [facebook, instagram, youtube]
+default_platforms: [facebook, instagram, youtube, tiktok, linkedin]
 
 # Re-posting old videos when the queue is empty is OFF: the founder has not asked for it.
 evergreen:
@@ -50,10 +50,11 @@ platforms:
     max_hashtags: 5
   tiktok:
     enabled: true
-    via: buffer            # TikTok's own API only allows private posts for personal apps
+    via: buffer            # Noor's own Buffer (Alex, 2026-12-24); TikTok's own API only allows private posts for personal apps
     max_hashtags: 5
   linkedin:
-    enabled: false
+    enabled: true
+    via: buffer            # Noor's own Buffer (Alex, 2026-12-24)
     max_hashtags: 5
   x:
     enabled: true
