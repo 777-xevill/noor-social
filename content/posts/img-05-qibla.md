@@ -1,6 +1,6 @@
 ---
 title: "Wherever you are, one direction | Noor"
-publish_at: "2026-12-30 16:00"
+publish_at: "2027-01-01 12:00"
 platforms: [facebook, instagram, tiktok, linkedin]   # still image: YouTube takes video only
 media: [img-qibla.jpg]
 alt: "A brass compass on green marble pointing to the Qibla from London"

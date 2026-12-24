@@ -1,6 +1,6 @@
 ---
 title: "Make space for salah | Noor"
-publish_at: "2027-01-04 16:00"
+publish_at: "2027-01-03 20:00"
 platforms: [facebook, instagram, tiktok, linkedin]   # still image: YouTube takes video only
 media: [img-space-for-salah.jpg]
 alt: "A cozy 3D room with a prayer mat, a lamp and a moonlit window"

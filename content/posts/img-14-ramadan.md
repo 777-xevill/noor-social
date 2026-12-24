@@ -1,6 +1,6 @@
 ---
 title: "Ramadan is closer than it feels | Noor"
-publish_at: "2027-01-08 16:00"
+publish_at: "2027-01-05 20:00"
 platforms: [facebook, instagram, tiktok, linkedin]   # still image: YouTube takes video only
 media: [img-ramadan.jpg]
 alt: "A brass lantern throwing star-shaped light on a red wall"

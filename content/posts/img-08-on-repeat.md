@@ -1,6 +1,6 @@
 ---
 title: "Quran on repeat | Noor"
-publish_at: "2027-01-02 16:00"
+publish_at: "2027-01-02 20:00"
 platforms: [facebook, instagram, tiktok, linkedin]   # still image: YouTube takes video only
 media: [img-on-repeat.jpg]
 alt: "Orange and white 3D headphones on a blue background"
