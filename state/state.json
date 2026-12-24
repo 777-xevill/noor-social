@@ -1,9 +1,11 @@
 {
   "heartbeat": "2026-12-23T17:03:42+00:00",
-  "last_tick": "2026-12-24T09:59:35+00:00",
+  "last_tick": "2026-12-24T10:04:37+00:00",
   "platform_last": {
-    "instagram": "2026-12-24T06:04:08+00:00",
-    "youtube": "2026-12-24T06:04:08+00:00"
+    "instagram": "2026-12-24T10:04:37+00:00",
+    "linkedin": "2026-12-24T10:04:37+00:00",
+    "tiktok": "2026-12-24T10:04:37+00:00",
+    "youtube": "2026-12-24T10:04:37+00:00"
   },
   "posts": {
     "01-river": {
@@ -28,9 +30,35 @@
       "runs": [
         {
           "created": "2026-12-23T18:32:45+00:00",
+          "done": true,
           "due": "2026-12-24T10:00:00+00:00",
           "kind": "scheduled",
-          "platforms": {}
+          "platforms": {
+            "instagram": {
+              "at": "2026-12-24T10:04:37+00:00",
+              "id": "18174149035474280",
+              "status": "published",
+              "url": "https://www.instagram.com/reel/DhU8j6ygDcm/"
+            },
+            "linkedin": {
+              "at": "2026-12-24T10:04:37+00:00",
+              "id": "6b2cee7afbf01ead7305b139",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "tiktok": {
+              "at": "2026-12-24T10:04:37+00:00",
+              "id": "6b2cee70fbf01ead7305ac92",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "youtube": {
+              "at": "2026-12-24T10:04:37+00:00",
+              "id": "UtTwl4upsZw",
+              "status": "published",
+              "url": "https://www.youtube.com/shorts/UtTwl4upsZw"
+            }
+          }
         }
       ]
     },
