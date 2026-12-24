@@ -1,6 +1,6 @@
 {
   "heartbeat": "2026-12-23T17:03:42+00:00",
-  "last_tick": "2026-12-24T20:02:43+00:00",
+  "last_tick": "2026-12-24T20:07:45+00:00",
   "platform_last": {
     "instagram": "2026-12-24T14:02:55+00:00",
     "linkedin": "2026-12-24T14:02:55+00:00",
@@ -217,6 +217,146 @@
         {
           "created": "2026-12-23T18:32:45+00:00",
           "due": "2026-12-29T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-01-light": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2026-12-30T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-02-salah-era": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2026-12-30T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-03-quran": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2026-12-31T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-04-dhikr": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2026-12-31T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-05-qibla": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-01T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-06-fajr": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-01T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-07-five-pauses": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-02T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-08-on-repeat": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-02T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-09-last-third": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-03T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-10-space-for-salah": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-03T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-11-journal": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-04T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-12-five-of-five": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-04T14:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-13-pocket": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-05T06:00:00+00:00",
+          "kind": "scheduled",
+          "platforms": {}
+        }
+      ]
+    },
+    "img-14-ramadan": {
+      "runs": [
+        {
+          "created": "2026-12-24T20:07:45+00:00",
+          "due": "2027-01-05T14:00:00+00:00",
           "kind": "scheduled",
           "platforms": {}
         }
