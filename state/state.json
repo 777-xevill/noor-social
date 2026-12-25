@@ -1,11 +1,11 @@
 {
   "heartbeat": "2026-12-23T17:03:42+00:00",
-  "last_tick": "2026-12-25T05:56:44+00:00",
+  "last_tick": "2026-12-25T06:01:48+00:00",
   "platform_last": {
-    "instagram": "2026-12-24T14:02:55+00:00",
-    "linkedin": "2026-12-24T14:02:55+00:00",
-    "tiktok": "2026-12-24T14:02:55+00:00",
-    "youtube": "2026-12-24T14:02:55+00:00"
+    "instagram": "2026-12-25T06:01:48+00:00",
+    "linkedin": "2026-12-25T06:01:48+00:00",
+    "tiktok": "2026-12-25T06:01:48+00:00",
+    "youtube": "2026-12-25T06:01:48+00:00"
   },
   "posts": {
     "01-river": {
@@ -126,9 +126,35 @@
       "runs": [
         {
           "created": "2026-12-23T18:32:45+00:00",
+          "done": true,
           "due": "2026-12-25T06:00:00+00:00",
           "kind": "scheduled",
-          "platforms": {}
+          "platforms": {
+            "instagram": {
+              "at": "2026-12-25T06:01:48+00:00",
+              "id": "18144829834554790",
+              "status": "published",
+              "url": "https://www.instagram.com/reel/DhXFkbrz7DC/"
+            },
+            "linkedin": {
+              "at": "2026-12-25T06:01:48+00:00",
+              "id": "6b2e07191190b2fe84773a9a",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "tiktok": {
+              "at": "2026-12-25T06:01:48+00:00",
+              "id": "6b2e070e9150bd720a1f5abc",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "youtube": {
+              "at": "2026-12-25T06:01:48+00:00",
+              "id": "FiCV1H3RMxg",
+              "status": "published",
+              "url": "https://www.youtube.com/shorts/FiCV1H3RMxg"
+            }
+          }
         }
       ]
     },
