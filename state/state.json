@@ -1,12 +1,12 @@
 {
   "heartbeat": "2026-12-23T17:03:42+00:00",
-  "last_tick": "2026-12-26T13:56:43+00:00",
+  "last_tick": "2026-12-26T14:01:45+00:00",
   "platform_last": {
-    "facebook": "2026-12-26T06:01:40+00:00",
-    "instagram": "2026-12-26T06:01:40+00:00",
-    "linkedin": "2026-12-26T06:01:40+00:00",
-    "tiktok": "2026-12-26T06:01:40+00:00",
-    "youtube": "2026-12-26T06:01:40+00:00"
+    "facebook": "2026-12-26T14:01:45+00:00",
+    "instagram": "2026-12-26T14:01:45+00:00",
+    "linkedin": "2026-12-26T14:01:45+00:00",
+    "tiktok": "2026-12-26T14:01:45+00:00",
+    "youtube": "2026-12-26T14:01:45+00:00"
   },
   "posts": {
     "01-river": {
@@ -241,9 +241,41 @@
       "runs": [
         {
           "created": "2026-12-23T18:32:45+00:00",
+          "done": true,
           "due": "2026-12-26T14:00:00+00:00",
           "kind": "scheduled",
-          "platforms": {}
+          "platforms": {
+            "facebook": {
+              "at": "2026-12-26T14:01:45+00:00",
+              "id": "2076606239622458",
+              "status": "published",
+              "url": "https://www.facebook.com/reel/2076606239622458"
+            },
+            "instagram": {
+              "at": "2026-12-26T14:01:45+00:00",
+              "id": "18163417111512199",
+              "status": "published",
+              "url": "https://www.instagram.com/reel/DhahT4ONKs8/"
+            },
+            "linkedin": {
+              "at": "2026-12-26T14:01:45+00:00",
+              "id": "6b2fc9181190b2fe840daa01",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "tiktok": {
+              "at": "2026-12-26T14:01:45+00:00",
+              "id": "6b2fc90d20526577bbcf64ed",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "youtube": {
+              "at": "2026-12-26T14:01:45+00:00",
+              "id": "PPnA2nfDlSc",
+              "status": "published",
+              "url": "https://www.youtube.com/shorts/PPnA2nfDlSc"
+            }
+          }
         }
       ]
     },
