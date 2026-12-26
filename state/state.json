@@ -1,11 +1,12 @@
 {
   "heartbeat": "2026-12-23T17:03:42+00:00",
-  "last_tick": "2026-12-26T05:56:38+00:00",
+  "last_tick": "2026-12-26T06:01:40+00:00",
   "platform_last": {
-    "instagram": "2026-12-25T14:02:00+00:00",
-    "linkedin": "2026-12-25T14:02:00+00:00",
-    "tiktok": "2026-12-25T14:02:00+00:00",
-    "youtube": "2026-12-25T14:02:00+00:00"
+    "facebook": "2026-12-26T06:01:40+00:00",
+    "instagram": "2026-12-26T06:01:40+00:00",
+    "linkedin": "2026-12-26T06:01:40+00:00",
+    "tiktok": "2026-12-26T06:01:40+00:00",
+    "youtube": "2026-12-26T06:01:40+00:00"
   },
   "posts": {
     "01-river": {
@@ -198,9 +199,41 @@
       "runs": [
         {
           "created": "2026-12-23T18:32:45+00:00",
+          "done": true,
           "due": "2026-12-26T06:00:00+00:00",
           "kind": "scheduled",
-          "platforms": {}
+          "platforms": {
+            "facebook": {
+              "at": "2026-12-26T06:01:40+00:00",
+              "id": "1736608381236989",
+              "status": "published",
+              "url": "https://www.facebook.com/reel/1736608381236989"
+            },
+            "instagram": {
+              "at": "2026-12-26T06:01:40+00:00",
+              "id": "18657289663054170",
+              "status": "published",
+              "url": "https://www.instagram.com/reel/DhZqXrhBE8_/"
+            },
+            "linkedin": {
+              "at": "2026-12-26T06:01:40+00:00",
+              "id": "6b2f58931190b2fe84e57753",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "tiktok": {
+              "at": "2026-12-26T06:01:40+00:00",
+              "id": "6b2f58883b7750b7eadbcf56",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "youtube": {
+              "at": "2026-12-26T06:01:40+00:00",
+              "id": "PioTZg7EWe8",
+              "status": "published",
+              "url": "https://www.youtube.com/shorts/PioTZg7EWe8"
+            }
+          }
         }
       ]
     },
