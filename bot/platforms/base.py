@@ -23,6 +23,7 @@ class Adapter:
     secrets_needed: tuple[str, ...] = ()
     supports = {"text", "image", "images", "video", "mixed"}
     setup_hint = "see SETUP.md"
+    can_comment = False                  # True = `comment` works on a post that is already live
 
     def __init__(self, ctx: Context):
         self.ctx = ctx
@@ -44,6 +45,10 @@ class Adapter:
 
     def publish(self, r: Rendered) -> dict:
         """Posts and returns {'id': ..., 'url': ...}."""
+        raise NotImplementedError
+
+    def comment(self, post_id: str, text: str) -> None:
+        """Comments on a live post. Must do nothing if the same comment is already there."""
         raise NotImplementedError
 
     def health(self) -> str:

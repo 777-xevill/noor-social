@@ -16,6 +16,8 @@ class Facebook(Adapter):
     secrets_needed = ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_TOKEN")
     supports = {"text", "image", "images", "video"}
     setup_hint = "run `python -m bot auth meta`"
+    can_comment = True
+    comment_field = "message"            # what the API calls a comment's text when reading it
 
     @property
     def base(self) -> str:
@@ -61,6 +63,14 @@ class Facebook(Adapter):
                              files={"source": f}, base=self.base.replace("graph.", "graph-video."))
         return {"id": res["id"], "url": f"https://www.facebook.com/{page}/videos/{res['id']}"}
 
+    def comment(self, post_id: str, text: str) -> None:
+        found = request("GET", f"{self.base}/{post_id}/comments", self.name, params={
+            "fields": self.comment_field, "limit": 50,
+            "access_token": self.secret("FACEBOOK_PAGE_TOKEN")}).json().get("data", [])
+        if any((c.get(self.comment_field) or "").strip() == text for c in found):
+            return  # an earlier try got through even though it looked like it failed
+        self._post(f"{post_id}/comments", {"message": text})
+
     def _reel(self, page: str, r: Rendered) -> dict:
         start = self._post(f"{page}/video_reels", {"upload_phase": "start"})
         vid = start["video_id"]
@@ -84,6 +94,7 @@ class Facebook(Adapter):
 class Instagram(Facebook):
     name = "instagram"
     secrets_needed = ("INSTAGRAM_USER_ID", "FACEBOOK_PAGE_TOKEN")
+    comment_field = "text"
     supports = {"image", "images", "video", "mixed"}
 
     def incompatible(self, r: Rendered) -> str | None:

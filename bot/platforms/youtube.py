@@ -36,7 +36,9 @@ class YouTube(Adapter):
         title = clean(r.title)[:100]
         description = clean(r.text)
         if r.is_short and "#shorts" not in (title + description).lower():
-            description = f"{description}\n\n#Shorts".strip()
+            last = clean(r.last_line)  # stays the last line, so #Shorts goes above it
+            body = description.removesuffix(last).rstrip() if last else description
+            description = "\n\n".join(p for p in (body, "#Shorts", last) if p)
         privacy = self.pcfg.get("privacy", "public")
         body = {
             "snippet": {"title": title, "description": description[:5000],

@@ -5,7 +5,7 @@ import base64
 
 from ..content import Rendered
 from ..media import mime, public_url
-from ..net import ApiError, request
+from ..net import ApiError, log, request
 from .base import Adapter
 
 
@@ -190,12 +190,31 @@ class Buffer(Adapter):
                 "title": r.title[:100],
                 "url": r.link}.items() if v}},
         }.get(self.name)
+        first_comment = self._first_comment(r)
+        if first_comment:
+            meta = {"linkedin": {"firstComment": first_comment}}
         if meta:
             data["metadata"] = meta
         result = self.graphql(CREATE_POST, {"input": data})["createPost"]
         if "post" not in result:
             raise ApiError(self.name, f"Buffer: {result.get('message', 'unknown error')}")
-        return {"id": result["post"]["id"], "url": "https://publish.buffer.com/"}
+        return {"id": result["post"]["id"], "url": "https://publish.buffer.com/", "commented": bool(first_comment)}
+
+    def _first_comment(self, r: Rendered) -> str:
+        """The first comment to send with a LinkedIn post, or "" if Buffer's plan doesn't include it.
+
+        Asks first: sending one on a plan without it could cost us the post itself.
+        """
+        if self.name != "linkedin" or not self.pcfg.get("first_comment") or not r.last_line:
+            return ""
+        try:
+            orgs = self.graphql("query { account { organizations { id entitlements } } }")["account"]["organizations"]
+            if orgs and all("firstCommentLinkedin" in (o.get("entitlements") or []) for o in orgs):
+                return r.last_line
+            log("linkedin: no first comment, Buffer's plan doesn't include it")
+        except Exception as e:  # never let the comment stop the post
+            log(f"linkedin: no first comment, couldn't check Buffer's plan: {e}", "warning")
+        return ""
 
     def health(self) -> str:
         orgs = self.graphql("query { account { organizations { id name } } }")["account"]["organizations"]

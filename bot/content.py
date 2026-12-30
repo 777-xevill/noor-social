@@ -81,6 +81,7 @@ class Rendered:
     title: str
     link: str
     options: dict
+    last_line: str = ""                  # platforms.<name>.last_line: closes the text, and is the first comment
 
     @property
     def media_paths(self) -> list[Path]:
@@ -194,6 +195,9 @@ def render(post: Post, platform: str, pcfg: dict) -> Rendered:
         tail_parts.append(link)
     if tags:
         tail_parts.append(" ".join("#" + t for t in tags))
+    last_line = str(pcfg.get("last_line") or "").strip()
+    if last_line:
+        tail_parts.append(last_line)
     tail = "\n\n".join(tail_parts)
     text = _fit(body, tail, TEXT_LIMITS.get(platform, 5000), platform)
 
@@ -202,7 +206,7 @@ def render(post: Post, platform: str, pcfg: dict) -> Rendered:
         title = re.sub(r"\s#\w+", "", first).strip() or post.key.rsplit("/", 1)[-1].replace("-", " ")
     options = {k: v for k, v in pcfg.items()}
     options.update({k: v for k, v in ov.items() if k not in ("text", "title", "link", "hashtags")})
-    return Rendered(platform, post, text, title, link, options)
+    return Rendered(platform, post, text, title, link, options, last_line)
 
 
 def text_length(text: str, platform: str) -> int:

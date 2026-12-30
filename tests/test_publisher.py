@@ -124,3 +124,45 @@ def test_dry_run_changes_nothing(env, cfg):
     assert lines[0].startswith("WOULD POST a → facebook") and lines[1].startswith("SKIP a → x")
     assert adapters["facebook"].calls == 0
     assert not (tmp / "state.json").exists()
+
+
+class Commenting(Fake):
+    can_comment = True
+
+    def __init__(self, ctx, name, behaviour, comments):
+        super().__init__(ctx, name, behaviour)
+        self.comments, self.sent = comments, []
+
+    def comment(self, post_id, text):
+        if self.comments.pop(0) != "ok":
+            raise ApiError(self.name, "not ready")
+        self.sent.append((post_id, text))
+
+
+def commenting_env(env, cfg, comments):
+    ctx, posts, adapters, alerts, tmp = env
+    cfg.raw["platforms"]["facebook"].update(last_line="Get it: here", first_comment=True)
+    fb = Commenting(ctx, "facebook", "ok", comments)
+    adapters.update(facebook=fb, x=Fake(ctx, "x", "ok"))
+    return ctx, fb, tmp
+
+
+def test_first_comment_is_retried_without_posting_again(env, cfg):
+    ctx, fb, tmp = commenting_env(env, cfg, ["fail", "ok"])
+    publisher.tick(ctx, now=at(cfg, 10, 5))
+    run = State(tmp / "state.json").posts["a"]["runs"][0]
+    assert run["done"] and run["platforms"]["facebook"]["status"] == "published"
+    assert run["platforms"]["facebook"]["comment"]["status"] == "pending" and "comment" not in run["platforms"]["x"]
+    for minute in (10, 15, 20):
+        publisher.tick(ctx, now=at(cfg, 10, minute))
+    assert fb.calls == 1 and fb.sent == [("facebook-1", "Get it: here")]
+    assert State(tmp / "state.json").posts["a"]["runs"][0]["platforms"]["facebook"]["comment"]["status"] == "posted"
+
+
+def test_first_comment_gives_up_quietly(env, cfg):
+    ctx, fb, tmp = commenting_env(env, cfg, ["fail"] * 20)
+    for minute in range(5, 55, 5):
+        publisher.tick(ctx, now=at(cfg, 10, minute))
+    p = State(tmp / "state.json").posts["a"]["runs"][0]["platforms"]["facebook"]
+    assert fb.calls == 1 and len(fb.comments) == 20 - publisher.COMMENT_ATTEMPTS
+    assert p["status"] == "published" and p["comment"]["status"] == "failed"

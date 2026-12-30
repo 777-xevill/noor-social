@@ -76,3 +76,16 @@ def test_title_falls_back_to_first_line(tmp_path, cfg):
 
 def test_linkedin_escaping():
     assert little_text("Hi (there) #growth") == "Hi \\(there\\) {hashtag|\\#|growth}"
+
+
+def test_last_line_closes_the_text_below_the_hashtags(tmp_path, cfg):
+    path = write(tmp_path, "c.md", "---\nhashtags: [a, b]\n---\nBody")
+    r = render(parse_post(path, cfg.tz, tmp_path), "facebook", {"last_line": "Get Noor: https://e.com/get"})
+    assert r.text == "Body\n\n#a #b\n\nGet Noor: https://e.com/get"
+    assert r.last_line == "Get Noor: https://e.com/get"
+
+
+def test_last_line_survives_shortening(tmp_path, cfg):
+    path = write(tmp_path, "c.md", "word " * 1000)
+    r = render(parse_post(path, cfg.tz, tmp_path), "tiktok", {"last_line": "Get Noor: search it"})
+    assert len(r.text) <= 2200 and r.text.endswith("…\n\nGet Noor: search it")

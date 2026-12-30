@@ -31,14 +31,21 @@ posting:
   max_attempts: 3                 # retries before a platform is marked failed
   low_queue_warning: 4            # weekly health report warns below this many queued posts
 
+# last_line: closes the text of every post on that platform, below the hashtags (Alex, 2026-12-31).
+# first_comment: also post that line as the first comment. TikTok has no such thing; YouTube would need
+# a new sign-in by Alex (our login may only upload); LinkedIn gets it only if Buffer's plan includes it.
 platforms:
   facebook:
     enabled: true
     max_hashtags: 3
+    last_line: "Get Noor: https://noor.tigotek.net/get"
+    first_comment: true
   instagram:
     enabled: true
     reels_on_grid: true    # Reels also go to the main grid
     max_hashtags: 5
+    last_line: "Get Noor: link in bio"
+    first_comment: true
   threads:
     enabled: false
     max_hashtags: 1
@@ -48,14 +55,18 @@ platforms:
     privacy: public        # Alex OK'd public 2026-12-24
     category_id: "27"      # Education
     max_hashtags: 5
+    last_line: "Get Noor: app link on our channel page"
   tiktok:
     enabled: true
     via: buffer            # Noor's own Buffer (Alex, 2026-12-24); TikTok's own API only allows private posts for personal apps
     max_hashtags: 5
+    last_line: "Get Noor: search Noor: Complete Muslim App on Google Play"
   linkedin:
     enabled: true
     via: buffer            # Noor's own Buffer (Alex, 2026-12-24)
     max_hashtags: 5
+    last_line: "Get Noor: https://noor.tigotek.net/get"
+    first_comment: true
   x:
     enabled: true
     via: buffer

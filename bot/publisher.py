@@ -13,6 +13,8 @@ from .net import ApiError, NotReady, log, register_secrets
 from .platforms import Context, build
 from .state import TERMINAL, State, TokenStore, iso, parse_iso, utcnow
 
+COMMENT_ATTEMPTS = 6
+
 
 def make_context(cfg: Config | None = None) -> Context:
     cfg = cfg or Config()
@@ -102,6 +104,10 @@ def tick(ctx: Context, now: datetime | None = None, dry_run: bool = False) -> li
                     log(f"{key} → {name} failed (attempt {attempts}/{max_attempts}), will retry: {msg}", "warning")
             else:
                 mark(status="published", id=result.get("id"), url=result.get("url"))
+                if result.get("commented"):
+                    run["platforms"][name]["comment"] = {"status": "posted", "at": iso(now)}
+                elif adapter.can_comment and pcfg.get("first_comment") and rendered.last_line:
+                    run["platforms"][name]["comment"] = {"status": "pending", "text": rendered.last_line}
                 state.platform_last[name] = iso(now)
                 summary.append(f"✅ {key} → {name}: {result.get('url') or result.get('id')}")
                 log(summary[-1])
@@ -112,6 +118,7 @@ def tick(ctx: Context, now: datetime | None = None, dry_run: bool = False) -> li
 
     if dry_run:
         return summary
+    _first_comments(state, adapters, now)
     state.data["last_tick"] = iso(now)
     state.save()
     ctx.tokens.save()
@@ -124,6 +131,30 @@ def tick(ctx: Context, now: datetime | None = None, dry_run: bool = False) -> li
                          "\n\nOther platforms were not affected. Close this issue once handled.")
     _step_summary(summary)
     return summary
+
+
+def _first_comments(state: State, adapters: dict, now: datetime) -> None:
+    """Posts waiting first comments. The post is already live, so a failure here only retries the comment
+    (next tick: a fresh Reel can take a few minutes before it accepts one)."""
+    for key, entry in state.posts.items():
+        for run in entry["runs"]:
+            for name, p in run["platforms"].items():
+                c = p.get("comment") or {}
+                if c.get("status") != "pending":
+                    continue
+                try:
+                    adapters[name].comment(p["id"], c["text"])
+                except Exception as e:
+                    c["attempts"] = int(c.get("attempts", 0)) + 1
+                    c["error"] = str(e) if isinstance(e, ApiError) else f"{type(e).__name__}: {e}"
+                    if c["attempts"] >= COMMENT_ATTEMPTS:
+                        c["status"] = "failed"
+                    log(f"{key} → {name}: first comment failed "
+                        f"(attempt {c['attempts']}/{COMMENT_ATTEMPTS}): {c['error']}", "warning")
+                else:
+                    p["comment"] = {"status": "posted", "at": iso(now)}
+                    log(f"💬 {key} → {name}: first comment posted")
+                state.save()
 
 
 def _step_summary(lines: list[str]) -> None:
