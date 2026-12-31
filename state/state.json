@@ -1,11 +1,11 @@
 {
   "heartbeat": "2026-12-23T17:03:42+00:00",
-  "last_tick": "2026-12-31T05:58:11+00:00",
+  "last_tick": "2026-12-31T06:03:13+00:00",
   "platform_last": {
-    "facebook": "2026-12-30T14:01:28+00:00",
-    "instagram": "2026-12-30T14:01:28+00:00",
-    "linkedin": "2026-12-30T14:01:28+00:00",
-    "tiktok": "2026-12-30T14:01:28+00:00",
+    "facebook": "2026-12-31T06:03:13+00:00",
+    "instagram": "2026-12-31T06:03:13+00:00",
+    "linkedin": "2026-12-31T06:03:13+00:00",
+    "tiktok": "2026-12-31T06:03:13+00:00",
     "youtube": "2026-12-29T14:03:47+00:00"
   },
   "posts": {
@@ -607,9 +607,43 @@
       "runs": [
         {
           "created": "2026-12-24T20:07:45+00:00",
+          "done": true,
           "due": "2026-12-31T06:00:00+00:00",
           "kind": "scheduled",
-          "platforms": {}
+          "platforms": {
+            "facebook": {
+              "at": "2026-12-31T06:03:13+00:00",
+              "comment": {
+                "at": "2026-12-31T06:03:13+00:00",
+                "status": "posted"
+              },
+              "id": "1472076875995272_122108945559588258",
+              "status": "published",
+              "url": "https://www.facebook.com/1472076875995272_122108945559588258"
+            },
+            "instagram": {
+              "at": "2026-12-31T06:03:13+00:00",
+              "comment": {
+                "at": "2026-12-31T06:03:13+00:00",
+                "status": "posted"
+              },
+              "id": "18132143009476690",
+              "status": "published",
+              "url": "https://www.instagram.com/p/Dhmif65DcrG/"
+            },
+            "linkedin": {
+              "at": "2026-12-31T06:03:13+00:00",
+              "id": "6b35f042897ea29066e75639",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            },
+            "tiktok": {
+              "at": "2026-12-31T06:03:13+00:00",
+              "id": "6b35f0370ddb17bb3e4284cc",
+              "status": "published",
+              "url": "https://publish.buffer.com/"
+            }
+          }
         }
       ]
     },
